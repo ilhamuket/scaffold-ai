@@ -53,8 +53,9 @@ Monolith v1 (Laravel, `VITE_MONOLITH_URL`): masih dipakai. Logout massal v1 dila
 ## Lokal
 
 - **Infra:** Colima + container `mysql` dan `redis_local` (Makefile di `~/dev`). Matikan setelah selesai.
-- **Launch config** contoh ada di `development/FE-INTEGRASI-HR/.claude/launch.json`: BE 3000, auth 5050, host 7001, hr 7003, stub company 5060, stub s3 5070.
-- **Tes role HR lokal** butuh env `DATABASE_ADMIN_SERVICE_*` yang mengarah ke `db_admin_service` lokal. Tanpa env ini, role kosong.
+- **Launch config** ada di `.claude/launch.json` root scaffold: `be-integrasi-hr` 3000, `auth-service` 5050, `fe-host-app`/`fe-host-dev` 7001, `fe-hr-remote`/`fe-hr-dev` 7003. Stub company 5060 dan stub s3 5070 belum ada (perlu dibuat ulang bila dibutuhkan).
+- **File bantu QA lokal** ada di `.local/` (di-ignore git, lihat `.local/README.md`): `run-be-hr.sh [dir]` untuk menjalankan BE atau worktree-nya dengan Admin DB lokal, `qa-token.sh <email>` untuk mengambil token, dan password QA. Password jangan ditampilkan di chat.
+- **Tes role HR lokal** butuh env `DATABASE_ADMIN_SERVICE_*` yang mengarah ke `db_admin_service` lokal. Env ini sudah diisi oleh `run-be-hr.sh`; tanpa env ini, role kosong.
 - **Akun QA:** `qa.hr.full` (user 99007, employee 979, company 51 RIN unit, dept 298, role "supervisor hrd administrasi - rin1"). Password **tidak** dicatat di repo mana pun.
 - **Jest:** per file dengan `--runInBand`. Beberapa spec lama (health, asset-assignments, e2e) memang error tipe sejak awal; abaikan bila tidak terkait.
 
