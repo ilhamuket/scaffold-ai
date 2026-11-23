@@ -1,0 +1,292 @@
+<title>Panduan Scaffold Integrasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: kolom baca tunggal dengan daftar isi lengket di desktop; panel "mode" dan blok perintah sebagai elemen utama */
+:root{
+  --bg:#f6f7f6; --surface:#ffffff; --fg:#1d2422; --muted:#5c6763; --line:#dde2df;
+  --accent:#0f7a63; --accent-soft:#e3f1ec; --warn:#a35a00; --warn-soft:#fbefdc; --code-bg:#eef1ef;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --fg:#e4e9e6; --muted:#9aa6a1; --line:#2c3532;
+  --accent:#4cc3a3; --accent-soft:#17312a; --warn:#f0a94a; --warn-soft:#33270f; --code-bg:#222a27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --fg:#e4e9e6; --muted:#9aa6a1; --line:#2c3532;
+  --accent:#4cc3a3; --accent-soft:#17312a; --warn:#f0a94a; --warn-soft:#33270f; --code-bg:#222a27; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.toc{display:none}}
+header.top{max-width:1080px;margin:0 auto;padding-block:48px 28px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:8px 0 12px;text-wrap:balance}
+.lede{color:var(--muted);max-width:64ch;margin:0}
+.path{display:inline-block;margin-top:16px;font-family:var(--f-mono);font-size:14px;background:var(--code-bg);padding:6px 10px;border-radius:6px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+main{min-width:0}
+section{padding-block:8px 28px}
+h2{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.2;margin:16px 0 12px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:20px 0 8px}
+p,li{max-width:68ch}
+ul,ol{padding-left:22px}
+li{margin-block:4px}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;padding:0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.mode.lite{border-top:4px solid var(--accent)}
+.mode.full{border-top:4px solid var(--warn)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.lite .tag{background:var(--accent-soft);color:var(--accent)}
+.full .tag{background:var(--warn-soft);color:var(--warn)}
+.mode h3{margin-top:10px}
+.mode ul{margin:6px 0 0}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.note p{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin-block:12px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:13px;display:grid;place-items:center;font-weight:500}
+.say{font-family:var(--f-mono);font-size:14px;background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:8px 12px;margin:6px 0;max-width:68ch}
+footer{max-width:1080px;margin:24px auto 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<header class="top">
+  <div class="eyebrow">Tim Integrasi HR · IT-RIN-AYOSATU</div>
+  <h1>Panduan Scaffold Integrasi</h1>
+  <p class="lede">Cara kerja harian dengan Claude lewat scaffold-integrasi: repo yang dipakai, kapan cukup mode Lite, kapan perlu langkah resmi, cara menjalankan service lokal, dan aturan yang selalu berlaku.</p>
+  <span class="path">~/dev/scaffold-integrasi</span>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Daftar isi">
+  <ol>
+    <li><a href="#mulai">Mulai sesi</a></li>
+    <li><a href="#isi">Isi scaffold</a></li>
+    <li><a href="#mode">Mode Lite dan Full</a></li>
+    <li><a href="#contoh">Contoh perintah</a></li>
+    <li><a href="#resmi">Langkah resmi</a></li>
+    <li><a href="#lokal">Menjalankan lokal</a></li>
+    <li><a href="#aturan">Aturan wajib</a></li>
+    <li><a href="#skill">Skill</a></li>
+    <li><a href="#git">Git dan PR</a></li>
+    <li><a href="#faq">Masalah umum</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="mulai">
+  <h2>Mulai sesi</h2>
+  <ol class="steps">
+    <li>Buka Claude Code (desktop app atau terminal) dengan folder kerja <code>~/dev/scaffold-integrasi</code>. Jangan buka dari folder repo satu per satu.</li>
+    <li>Langsung tulis tugasnya. Instruksi mode Lite, peta sistem, dan skill terbaca otomatis.</li>
+    <li>Sebut repo atau link PR supaya Claude langsung ke tempat yang tepat. Contoh: "BE-INTEGRASI-HR, laporan kehadiran…", atau link GitHub PR.</li>
+    <li>Setelah selesai, minta matikan service lokal dan Colima bila sempat dinyalakan.</li>
+  </ol>
+  <p>Perintah <code>start</code> hanya perlu dipakai saat ingin onboarding resmi sebuah repo (intake I1) atau memulai fitur besar. Untuk pekerjaan biasa, cukup tulis tugasnya.</p>
+</section>
+
+<section id="isi">
+  <h2>Isi scaffold</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Lokasi</th><th>Isi</th></tr></thead>
+    <tbody>
+      <tr><td><code>development/</code></td><td>7 repo kerja. Masing-masing tetap repo Git sendiri. Path lama <code>~/dev/NAMA-REPO</code> berupa symlink ke sini.</td></tr>
+      <tr><td><code>INTEGRASI.md</code></td><td>Aturan mode Lite (default). Inilah yang dibaca Claude setiap sesi.</td></tr>
+      <tr><td><code>docs/INTEGRASI_SYSTEM_MAP.md</code></td><td>Peta sistem: repo, port, alur antar-service, konvensi data, pitfall infra, deploy.</td></tr>
+      <tr><td><code>AGENTS.md</code>, <code>COMMANDS.md</code></td><td>Aturan mode Full dan daftar langkah resmi. Hanya dibaca bila dibutuhkan.</td></tr>
+      <tr><td><code>.claude/skills/</code></td><td>Skill, termasuk tiga skill khusus integrasi (lihat bagian Skill).</td></tr>
+      <tr><td><code>.claude/launch.json</code></td><td>Konfigurasi untuk menyalakan service lokal dari Claude.</td></tr>
+      <tr><td><code>.local/</code></td><td>File bantu QA lokal: password QA, skrip token, skrip BE. Di-ignore git dan tidak pernah di-commit.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Repo di development/</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Repo</th><th>Stack</th><th>Port lokal</th></tr></thead>
+    <tbody>
+      <tr><td>BE-INTEGRASI-HR</td><td>NestJS, TypeORM, Jest</td><td>3000</td></tr>
+      <tr><td>AUTH-SERVICE</td><td>NestJS, TypeORM, Jest</td><td>5050</td></tr>
+      <tr><td>ADMIN-SERVICE</td><td>NestJS, TypeORM, Jest</td><td>sesuai <code>NEST_PORT</code></td></tr>
+      <tr><td>BE-INTEGRASI-NOTIFICATION</td><td>NestJS, Jest, Redis</td><td>sesuai <code>.env</code></td></tr>
+      <tr><td>BE-SERVICE-FORM-ONLINE</td><td>NestJS, Jest</td><td>3203</td></tr>
+      <tr><td>FE-HOST-APP-INTEGRASI</td><td>Vue 3 + Vite (host)</td><td>7001</td></tr>
+      <tr><td>FE-INTEGRASI-HR</td><td>Vue 3 + Vite (remote hr-app)</td><td>7003</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="mode">
+  <h2>Mode Lite dan Full</h2>
+  <div class="modes">
+    <div class="mode lite">
+      <span class="tag">Default</span>
+      <h3>Lite</h3>
+      <p>Untuk pekerjaan harian. Claude langsung bekerja tanpa rapat proses.</p>
+      <ul>
+        <li>Bugfix dan perbaikan kecil–sedang</li>
+        <li>Feedback dan review PR</li>
+        <li>Konflik merge, merge ke staging</li>
+        <li>Investigasi, pertanyaan, cek data</li>
+      </ul>
+      <p>Konfirmasi hanya diminta untuk aksi berisiko: merge, data massal, migration live, atau aksi yang tidak bisa dibatalkan.</p>
+    </div>
+    <div class="mode full">
+      <span class="tag">Saat diminta</span>
+      <h3>Full</h3>
+      <p>Untuk fitur besar atau onboarding resmi. Mengikuti gate di <code>AGENTS.md</code>.</p>
+      <ul>
+        <li>Modul atau menu baru (contoh: Dinas Luar)</li>
+        <li>Tabel baru atau alur approval baru</li>
+        <li><code>start</code> dan intake I1 untuk repo</li>
+        <li>Langkah resmi P1–P7, B1–B3, R1–R4</li>
+      </ul>
+      <p>Ada interview, plan yang harus disetujui, dan konfirmasi per langkah. Lebih lama, tapi cocok untuk fitur yang butuh kesepakatan.</p>
+    </div>
+  </div>
+  <p>Kalau ragu, tulis saja tugasnya. Claude akan memakai Lite, dan memberi tahu bila pekerjaannya termasuk fitur besar yang sebaiknya lewat mode Full.</p>
+</section>
+
+<section id="contoh">
+  <h2>Contoh perintah</h2>
+  <h3>Bugfix</h3>
+  <div class="say">laporan kehadiran: HRD unit kalau filter team lain datanya kosong, tolong perbaiki di BE-INTEGRASI-HR</div>
+  <h3>Feedback PR</h3>
+  <div class="say">ini ada feedback https://github.com/IT-RIN-AYOSATU/BE-INTEGRASI-HR/pull/583</div>
+  <h3>Review PR orang lain</h3>
+  <div class="say">/review-pr https://github.com/IT-RIN-AYOSATU/FE-INTEGRASI-HR/pull/341</div>
+  <h3>Merge ke staging</h3>
+  <div class="say">merge ke staging dulu, lalu bikin PR ke adimustofa</div>
+  <h3>Tes lokal</h3>
+  <div class="say">nyalakan BE + auth + FE lokal, tes pakai akun QA HR, cek tab Lembur</div>
+  <h3>Fitur besar (mode Full)</h3>
+  <div class="say">start, mau bikin fitur baru: pengajuan reimburse di HRM</div>
+</section>
+
+<section id="resmi">
+  <h2>Langkah resmi (mode Full)</h2>
+  <p>Ketik <code>start</code>, pilih nomor repo, lalu pilih langkah dari menu.</p>
+<pre><code>ONBOARDING:      1. I1 Intake   2. I2 Impact Scan   3. Pre-Coding Gate Check
+PLANNING:        4. P1 Interview  5. P2 Requirement  6. P3 User Flow  7. P4 Design Mapping
+                 8. P5 Design Completion  9. P6 Architecture  10. P7 Sprint Planning
+BUILD:           11. B1 Backend  12. B2 Frontend  13. B3 IoT
+REVIEW/RELEASE:  14. R1 Code Review  15. R2 QA  16. R3 Release Prep  17. R4 Release Check
+UTILITY:         18. Status  19. Learnings &amp; Decisions  20. Project Context</code></pre>
+  <p><strong>I1 Intake</strong> cukup sekali per repo. Hasilnya folder <code>artifacts/shared/</code> di dalam repo itu (PROJECT_STATE, ACTIVE_CONTEXT, CONTRIBUTOR_LOG), yang ikut di-commit di repo tersebut. Setelah ada, sesi berikutnya tidak perlu menelusuri ulang seluruh repo.</p>
+</section>
+
+<section id="lokal">
+  <h2>Menjalankan lokal</h2>
+  <ol class="steps">
+    <li>Nyalakan Colima dan container database: <code>mysql</code> dan <code>redis_local</code> (Makefile di <code>~/dev</code>).</li>
+    <li>Minta Claude menyalakan service lewat nama di launch config.</li>
+    <li>Login pakai akun QA <code>qa.hr.full</code>. Password ada di <code>.local/qa-local-login.txt</code> dan tidak pernah ditulis di chat.</li>
+    <li>Selesai: minta Claude mematikan semua service dan Colima.</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Nama di launch config</th><th>Fungsi</th><th>Port</th></tr></thead>
+    <tbody>
+      <tr><td><code>be-integrasi-hr</code></td><td>BE HR dengan override lokal dan Admin DB lokal (role HR terdeteksi)</td><td>3000</td></tr>
+      <tr><td><code>auth-service</code></td><td>Login dan token</td><td>5050</td></tr>
+      <tr><td><code>fe-host-app</code> / <code>fe-host-dev</code></td><td>Host: build + serve, atau mode dev</td><td>7001</td></tr>
+      <tr><td><code>fe-hr-remote</code> / <code>fe-hr-dev</code></td><td>Remote hr-app: build + serve, atau mode dev</td><td>7003</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Skrip di .local/</h3>
+<pre><code># BE dari repo utama atau dari worktree lain
+.local/run-be-hr.sh
+.local/run-be-hr.sh /path/ke/worktree-be
+
+# ambil token user dari auth lokal
+.local/qa-token.sh qa.hr.full@...</code></pre>
+  <div class="note"><p>Stub company (5060) dan stub S3 (5070) belum tersedia. Kalau tes butuh upload file atau data company dari service lain, minta Claude membuat stub-nya dulu.</p></div>
+</section>
+
+<section id="aturan">
+  <h2>Aturan wajib (semua mode)</h2>
+  <h3>Kode</h3>
+  <ul>
+    <li>Ikuti pola yang sudah ada di repo. Perubahan seminimal mungkin, tanpa refactor di luar scope.</li>
+    <li>Rule data memakai helper yang sudah ada. Contoh: status aktif <code>COALESCE(is_active, active_status)</code>, scope company lewat <code>resolveCompanyScope</code>.</li>
+  </ul>
+  <h3>Test</h3>
+  <ul>
+    <li>Logika baru wajib punya spec, termasuk failure path dan edge case: null, 0, kosong, ID tidak valid, user non-HR.</li>
+    <li>Jest dijalankan per file: <code>npx jest &lt;file&gt; --runInBand</code>. Jangan suite penuh atau paralel, supaya laptop tidak lag.</li>
+    <li>Tes lokal end-to-end sebelum merge ke staging bila perubahannya terlihat dari API atau UI.</li>
+    <li>FE belum punya unit test. Verifikasinya <code>npm run build</code> lalu cek di browser.</li>
+  </ul>
+  <h3>Security</h3>
+  <ul>
+    <li>Endpoint baru wajib punya guard dan scope company/HR.</li>
+    <li>Mengganti ID di request tidak boleh membuka data user lain (IDOR).</li>
+    <li>Tidak ada secret, token, atau data pribadi di log, commit, atau dokumen.</li>
+    <li>Claude diblokir membaca <code>.env</code> di semua repo dan tidak bisa force push.</li>
+  </ul>
+  <h3>Data massal, script, migration</h3>
+  <ul>
+    <li>Wajib ada dry-run (jumlah dan sampel), batching, rollback, dan bisa dijalankan ulang.</li>
+    <li>Eksekusi di live selalu menunggu persetujuan eksplisit.</li>
+    <li>Live tidak bisa <code>CREATE TABLE</code> atau <code>DELETE</code>. Tulis langkah DevOps-nya di PR.</li>
+  </ul>
+</section>
+
+<section id="skill">
+  <h2>Skill</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Skill</th><th>Dipakai saat</th></tr></thead>
+    <tbody>
+      <tr><td><code>nestjs-integrasi</code></td><td>Mengubah endpoint, service, query, DTO, migration, atau spec di repo BE</td></tr>
+      <tr><td><code>vue-integrasi</code></td><td>Mengubah halaman, komponen, store, route, atau service worker di FE host/remote</td></tr>
+      <tr><td><code>code-reviewer</code></td><td>Review PR dengan checklist tim: data, scope, migration, konkurensi, kontrak API</td></tr>
+      <tr><td><code>/review-pr</code></td><td>Skill pribadi yang sama fungsinya, tersedia di semua sesi</td></tr>
+    </tbody>
+  </table></div>
+  <p>Skill dipilih otomatis sesuai tugas. Tidak perlu disebut kecuali ingin memaksa.</p>
+</section>
+
+<section id="git">
+  <h2>Git dan PR</h2>
+  <ul>
+    <li>Commit dan push dilakukan dari folder repo di <code>development/</code>. Root scaffold menolak commit dan push (dijaga hook).</li>
+    <li>Branch dibuat dari default branch. Pola: <code>fix/…</code>, <code>feat/…</code>, <code>improvement/…</code>.</li>
+    <li>Alur: branch → PR ke reviewer <strong>adimustofa</strong> → merge ke <code>staging</code> untuk uji (saat diminta) → merge ke master setelah approve.</li>
+    <li>Langkah DevOps ditulis <strong>tebal</strong> di deskripsi PR: env baru, migration, urutan deploy.</li>
+    <li>Urutan deploy fitur lintas repo: migration/BE (HR, ADMIN, AUTH) → FE-HOST → FE remote.</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>Masalah umum</h2>
+  <h3>Role HR tidak terdeteksi saat tes lokal</h3>
+  <p>BE dijalankan tanpa env Admin DB. Pakai <code>be-integrasi-hr</code> dari launch config atau <code>.local/run-be-hr.sh</code>, yang sudah mengisinya.</p>
+  <h3>auth-service gagal compile karena folder BE-SERVICE-FORM-ONLINE</h3>
+  <p>Ada folder liar di dalam AUTH-SERVICE. Launch config <code>auth-service</code> memakai <code>.local/auth-tsconfig.json</code> yang mengecualikannya.</p>
+  <h3>Port 3000 atau 5050 sudah dipakai</h3>
+  <p>Ada proses lama yang masih jalan. Minta Claude mematikan proses di port itu.</p>
+  <h3>Spec health, asset-assignments, atau e2e error tipe</h3>
+  <p>Error ini sudah ada sejak awal dan tidak terkait perubahan. Abaikan kecuali sedang mengerjakan file itu.</p>
+  <h3>Claude terasa terlalu banyak bertanya</h3>
+  <p>Tulis "pakai mode Lite". Pertanyaan yang tersisa hanya untuk aksi berisiko seperti merge atau data live.</p>
+  <h3>Mau menambah repo lain ke scaffold</h3>
+  <p>Minta Claude memindahkan repo ke <code>development/</code> dan memasang symlink di path lama, sama seperti 7 repo yang sudah ada.</p>
+</section>
+</main>
+</div>
+
+<footer>Scaffold Integrasi · berlaku sejak 23 November 2026. Ubah panduan ini bila aturan di INTEGRASI.md atau peta sistem berubah.</footer>
