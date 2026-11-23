@@ -1,4 +1,59 @@
 {
   "version": "0.0.1",
-  "configurations": []
+  "configurations": [
+    {
+      "name": "be-integrasi-hr",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "/Users/uket/dev/scaffold-integrasi/.local/run-be-hr.sh"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "auth-service",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/uket/dev/scaffold-integrasi/development/AUTH-SERVICE && PRODUKSI_SERVICE_BASE=http://localhost:5060 npx nest start --watch -p ../../.local/auth-tsconfig.json"
+      ],
+      "port": 5050
+    },
+    {
+      "name": "fe-host-app",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/uket/dev/scaffold-integrasi/development/FE-HOST-APP-INTEGRASI && VITE_HR_API_URL=http://localhost:3000 VITE_AUTH_API_URL=http://localhost:5050/auth npm run build && npm run serve:remote"
+      ],
+      "port": 7001
+    },
+    {
+      "name": "fe-host-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/uket/dev/scaffold-integrasi/development/FE-HOST-APP-INTEGRASI && VITE_HR_API_URL=http://localhost:3000 VITE_AUTH_API_URL=http://localhost:5050/auth npx vite --port 7001"
+      ],
+      "port": 7001
+    },
+    {
+      "name": "fe-hr-remote",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/uket/dev/scaffold-integrasi/development/FE-INTEGRASI-HR && VITE_APP_API_URL=http://localhost:3000 VITE_AUTH_API_URL=http://localhost:5050/auth npm run build && npm run serve:remote"
+      ],
+      "port": 7003
+    },
+    {
+      "name": "fe-hr-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/uket/dev/scaffold-integrasi/development/FE-INTEGRASI-HR && VITE_APP_API_URL=http://localhost:3000 VITE_AUTH_API_URL=http://localhost:5050/auth npx vite --port 7003"
+      ],
+      "port": 7003
+    }
+  ]
 }

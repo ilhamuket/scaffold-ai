@@ -92,3 +92,6 @@ Desktop.ini
 /graphify-out/
 **/graphify-out/
 **/.graphify-state.json
+
+# File bantu QA lokal (password, override env)
+/.local/
