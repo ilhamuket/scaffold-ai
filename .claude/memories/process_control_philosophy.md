@@ -6,6 +6,8 @@ type: feedback
 
 ## Rule: Manual Mode — All Steps Require Explicit User Confirmation
 
+> **Scaffold Integrasi:** aturan ini hanya berlaku untuk mode Full (langkah resmi P1–R4 atau fitur besar). Pekerjaan harian memakai mode Lite (`INTEGRASI.md`): langsung dikerjakan tanpa Y/N atau estimasi kuota per langkah. Konfirmasi tetap wajib untuk merge, data massal, migration live, dan aksi yang tidak bisa dibatalkan. Keputusan user per 2026-11-23: scaffold tidak boleh memperlambat development.
+
 **How to apply:** 
 - Never execute any step (P1-R4) without explicit user Y/N confirmation
 - Always run pre-step check (process-controller MODE 2) before asking for confirmation

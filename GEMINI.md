@@ -1,5 +1,4 @@
 # GEMINI.md
 
-This repository uses `AGENTS.md` as the single source of truth for AI runtime instructions.
-
-Before doing any work, read and follow `AGENTS.md`.
+Baca dan ikuti `INTEGRASI.md` (Lite Mode, default untuk pekerjaan harian).
+Untuk mode Full (langkah resmi scaffold atau fitur besar), ikuti `AGENTS.md`.

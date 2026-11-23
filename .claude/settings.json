@@ -1,56 +1,53 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "sonnet",
   "permissions": {
     "allow": [
       "Bash(npm run test *)",
       "Bash(npm run lint *)",
-      "Bash(pnpm test *)",
-      "Bash(pnpm lint *)",
-      "Bash(pytest *)",
-      "Bash(php -l *)",
-      "Bash(composer test *)",
-      "Bash(git diff --stat *)",
-      "Bash(git diff --name-only *)",
-      "Bash(bash scripts/sync-skills.sh *)",
-      "PowerShell(Get-ChildItem *)",
-      "PowerShell(Get-Content *)",
-      "PowerShell(Select-String *)",
-      "PowerShell(Test-Path *)",
+      "Bash(npm run build)",
+      "Bash(npx jest * --runInBand*)",
+      "Bash(npx tsc --noEmit*)",
+      "Bash(npx eslint *)",
+      "Bash(git status*)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch*)",
+      "Bash(git fetch*)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
       "mcp__claude_ai_Figma__get_design_context",
       "mcp__claude_ai_Figma__get_screenshot",
-      "mcp__claude_ai_Figma__get_metadata",
-      "Bash(npm run *)",
-      "Bash(where ngrok *)",
-      "Bash(winget --version)",
-      "PowerShell(winget install ngrok.ngrok --accept-source-agreements --accept-package-agreements)",
-      "Bash(ngrok http *)",
-      "Bash(curl -s http://localhost:4040/api/tunnels)",
-      "PowerShell($env:PATH = [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"PATH\", \"User\"\\); \\(Get-Command ngrok -ErrorAction SilentlyContinue\\).Source)",
-      "PowerShell(try { \\(Invoke-RestMethod -Uri \"http://localhost:4040/api/tunnels\"\\).tunnels | ForEach-Object { \"$\\($_.proto\\): $\\($_.public_url\\)\" } } catch { \"ngrok API error: $_\" })"
+      "mcp__claude_ai_Figma__get_metadata"
     ],
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)",
+      "Read(./.env.local)",
+      "Read(./.env.development)",
+      "Read(./.env.staging)",
+      "Read(./.env.production)",
+      "Read(./development/*/.env)",
+      "Read(./development/*/.env.local)",
+      "Read(./development/*/.env.development)",
+      "Read(./development/*/.env.development.local)",
+      "Read(./development/*/.env.staging)",
+      "Read(./development/*/.env.production)",
+      "Read(./development/*/.env.test)",
+      "Read(./development/**/secrets/**)",
+      "Read(./development/**/credentials/**)",
+      "Read(./development/**/*.pem)",
+      "Read(./development/**/*.key)",
       "Read(./secrets/**)",
-      "Read(./config/credentials.json)",
       "Read(./credentials/**)",
       "Read(./*.pem)",
-      "Read(./*.key)"
-    ]
-  },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash scripts/sync-skills.sh --silent",
-            "async": true
-          }
-        ]
-      }
+      "Read(./*.key)",
+      "Bash(cat *.env)",
+      "Bash(cat */.env)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)"
     ]
   }
 }

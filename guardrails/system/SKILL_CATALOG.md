@@ -23,12 +23,14 @@ Comprehensive index of all available skills, organized by workflow phase.
 - [web-design-guidelines](#design-web-design-guidelines)
 
 ### Backend Phase
+- [nestjs-integrasi](#backend-nestjs-integrasi)
 - [backend-builder](#backend-backend-builder)
 - [laravel-specialist](#backend-laravel-specialist)
 - [database-optimizer](#backend-database-optimizer)
 - [database-schema-design](#backend-database-schema-design)
 
 ### Frontend Phase
+- [vue-integrasi](#frontend-vue-integrasi)
 - [flutter-builder](#frontend-flutter-builder)
 - [frontend-builder](#frontend-frontend-builder)
 - [vue](#frontend-vue)
@@ -131,6 +133,12 @@ Comprehensive index of all available skills, organized by workflow phase.
 
 ## Backend Phase
 
+### backend_nestjs-integrasi
+**Availability:** codex, claude
+**Codex Path:** `.codex/skills/backend__nestjs-integrasi/`
+**Claude Path:** `.claude/skills/backend__nestjs-integrasi/`
+**Description:** Konvensi backend repo integrasi HR (NestJS, TypeORM MySQL, Jest): scope company/HR, validasi ID, status aktif, MaxScale, migration idempotent, script massal, test per file.
+
 ### backend_backend-builder
 **Availability:** codex, claude
 **Codex Path:** `.codex/skills/backend__backend-builder/`
@@ -156,6 +164,12 @@ Comprehensive index of all available skills, organized by workflow phase.
 **Description:** Design and optimize SQL and NoSQL database schemas with normalization, indexing, and migration strategies. Use this skill when designing new databases, refactoring schemas, implementing relationships, applying safe migrations, or optimizing query performance through indexing.
 
 ## Frontend Phase
+
+### frontend_vue-integrasi
+**Availability:** codex, claude
+**Codex Path:** `.codex/skills/frontend__vue-integrasi/`
+**Claude Path:** `.claude/skills/frontend__vue-integrasi/`
+**Description:** Konvensi frontend repo integrasi HR (Vue 3.5, Vite module federation host + remote hr-app, Pinia, Tailwind, axios via @/utils/api) dan verifikasi build + browser preview.
 
 ### frontend_flutter-builder
 **Availability:** codex, claude
@@ -249,7 +263,7 @@ Comprehensive index of all available skills, organized by workflow phase.
 **Availability:** codex, claude
 **Codex Path:** `.codex/skills/qa__code-reviewer/`
 **Claude Path:** `.claude/skills/qa__code-reviewer/`
-**Status:** Placeholder (no SKILL.md yet)
+**Description:** Review PR IT-RIN-AYOSATU: konteks penuh, checklist data/scope/migration/konkurensi/kontrak, inline comment [blocking]/[non-blocking], approve atau request changes.
 
 ## Release Phase
 

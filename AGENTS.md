@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Scaffold Integrasi — Lite Mode.** Baca `INTEGRASI.md` lebih dulu. Untuk pekerjaan harian (bugfix, review atau feedback PR, perubahan kecil–sedang di modul yang ada), aturan `INTEGRASI.md` mengalahkan Process Control Rules di bawah. Gate plan-first, cek kuota, Y/N per langkah, I1/I2, interview, activity log, dan routing log tidak wajib. File ini (mode Full) hanya dipakai untuk `start`, langkah resmi (I1, P*, B*, R*), atau modul/fitur baru yang besar. Aturan keamanan, test, data massal, dan git di `INTEGRASI.md` tetap wajib di semua mode.
+
 ## Purpose
 This repository is an AI operating scaffold for new, existing, and inherited software or software+IoT projects.
 The founder is the only human decision maker.

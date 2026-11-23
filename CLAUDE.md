@@ -1,5 +1,5 @@
 # CLAUDE.md
 
-This repository uses `AGENTS.md` as the single source of truth for AI runtime instructions.
+@INTEGRASI.md
 
-Before doing any work, read and follow `AGENTS.md`.
+Untuk mode Full (langkah resmi scaffold atau fitur besar), baca bagian `AGENTS.md` / `COMMANDS.md` yang relevan.
