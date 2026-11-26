@@ -10,7 +10,7 @@ Perbarui bila ada fakta yang berubah (port, service baru, alur baru).
 | BE-INTEGRASI-HR | NestJS, TypeORM (MySQL), Jest, Bull/Redis | API HR: karyawan, absensi, time sheet/lembur, izin, laporan, aset, dinas luar | 3000 (`PORT`) |
 | AUTH-SERVICE | NestJS, TypeORM, Jest | Login, session/token, `/auth` | 5050 di launch config (`NEST_PORT`); contoh di BE: `AUTH_SERVICE_ENDPOINT=http://localhost:5000/auth` |
 | ADMIN-SERVICE | NestJS, TypeORM, Jest | Master menu, role/permission, user, revoke session | `NEST_PORT` |
-| BE-INTEGRASI-NOTIFICATION | NestJS, Jest, Redis | Notifikasi WA (WAHA), Chatwoot, dedupe/circuit breaker | `httpPort` |
+| BE-INTEGRASI-NOTIFICATION | NestJS, Jest, Redis | Notifikasi WA (Chatwoot per company, WAHA, Twilio), email SMTP; dedupe, suppression, circuit breaker, DLQ (`/dlq`) | HTTP 3002 (`HTTP_PORT`), TCP 3001 (`MICRO_PORT`) |
 | BE-SERVICE-FORM-ONLINE | NestJS, Jest | Form online, prefix `/api` | 3203 (`PORT`) |
 | FE-HOST-APP-INTEGRASI | Vue 3 + Vite, module federation **host** | Shell aplikasi: login, layout, router, service worker; meng-expose `router`, `shared`, `pinia`, `assets` | 7001 |
 | FE-INTEGRASI-HR | Vue 3 + Vite, **remote** `hr-app` | Halaman HRM yang dimuat oleh host | 7003 |
@@ -26,7 +26,13 @@ Monolith v1 (Laravel, `VITE_MONOLITH_URL`): masih dipakai. Logout massal v1 dila
   - → AUTH-SERVICE (`AUTH_SERVICE_ENDPOINT`): validasi token.
   - → ADMIN-SERVICE (`ADMIN_SERVICE_BASE_URL`) dan **baca langsung Admin DB** (`DATABASE_ADMIN_SERVICE_*`, `getUserRoleNamesCached`) untuk nama role. Deteksi HR/HRD/direksi diambil dari nama role.
   - → DB integrasi lama (`DB_*_INTEGRASI`): user/status v1. `INTEGRASI_MONOLITH_SALT` sama dengan nilai di ADMIN-SERVICE.
-  - → WAHA / Notification untuk WA.
+  - → BE-INTEGRASI-NOTIFICATION, dua jalur:
+    - Redis Stream `payload_notification_stream` (`notification-dispatch.service.ts` → `stream.consumer.ts`). Ini jalur utama, dengan Redis yang sama di kedua service.
+    - TCP `NOTIFICATION_CLIENT` (`NOTIFICATION_SERVICE_HOST`/`NOTIFICATION_SERVICE_PORT`, default 3001) → `@MessagePattern('send-notification')`.
+- **BE-INTEGRASI-NOTIFICATION:**
+  - Chatwoot: account/token/inbox per company (`CHATWOOT_*_<CAKRA|MEGA|SERA|AYOSATU>`). Company lain fallback ke AYOSATU, dicocokkan lewat field `company` di payload.
+  - Juga ada endpoint HTTP `POST /send-notification`.
+  - **Hati-hati menjalankan lokal:** consumer langsung membaca stream dan mengirim WA/email sungguhan bila `.env` lokal berisi kredensial asli. Untuk tes, pakai Redis lokal dan kosongkan kredensial channel.
 - **ADMIN-SERVICE** → DB integrasi (`INTEGRASI_DB_*`).
 - **Menu FE** dikelola di admin Master Menu (contoh: HRM → Pengajuan, slug `business-trip`).
 

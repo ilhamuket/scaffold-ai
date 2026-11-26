@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Review PR GitHub di repo IT-RIN-AYOSATU (BE-INTEGRASI-HR, FE-INTEGRASI-HR, FE-HOST-APP-INTEGRASI, ADMIN-SERVICE, AUTH-SERVICE, dll) secara konsisten — baca diff penuh dan pemanggilnya, terapkan checklist, posting inline comment, lalu approve atau request changes. Gunakan saat user memberi link PR dan bilang "review", "cek pr", "katanya udah diresolve", atau minta re-review.
+description: Review PR GitHub di repo IT-RIN-AYOSATU (BE-INTEGRASI-HR, FE-INTEGRASI-HR, FE-HOST-APP-INTEGRASI, ADMIN-SERVICE, AUTH-SERVICE, BE-INTEGRASI-NOTIFICATION, dll) secara konsisten — baca diff penuh dan pemanggilnya, terapkan checklist, posting inline comment, lalu approve atau request changes. Gunakan saat user memberi link PR dan bilang "review", "cek pr", "katanya udah diresolve", atau minta re-review.
 metadata:
   domain: qa
   triggers: review PR, cek PR, code review, re-review, GitHub pull request

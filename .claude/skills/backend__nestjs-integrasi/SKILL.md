@@ -3,7 +3,7 @@ name: nestjs-integrasi
 description: Konvensi backend repo integrasi HR (BE-INTEGRASI-HR, AUTH-SERVICE, ADMIN-SERVICE, BE-INTEGRASI-NOTIFICATION, BE-SERVICE-FORM-ONLINE) — NestJS, TypeORM MySQL, Jest. Gunakan saat mengubah atau menambah endpoint, service, query, DTO, migration, atau spec di repo tersebut.
 metadata:
   domain: backend
-  triggers: NestJS, TypeORM, Jest, BE-INTEGRASI-HR, AUTH-SERVICE, ADMIN-SERVICE, scope company, laporan kehadiran, time sheet
+  triggers: NestJS, TypeORM, Jest, BE-INTEGRASI-HR, AUTH-SERVICE, ADMIN-SERVICE, BE-INTEGRASI-NOTIFICATION, notifikasi WA, Chatwoot, scope company, laporan kehadiran, time sheet
   scope: implementation
 ---
 
