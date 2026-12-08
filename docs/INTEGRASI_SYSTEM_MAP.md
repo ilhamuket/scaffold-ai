@@ -79,7 +79,9 @@ Monolith v1 (Laravel, `VITE_MONOLITH_URL`): masih dipakai. Logout massal v1 dila
    - Akun QA: `qa.hr.full` (HR, employee 979) dan `qa.staff` (employee 976, sudah diberi jadwal pola 16 sejak 2026-12-01).
    - Cabang 493 sudah diberi koordinat -7.3274, 108.2207.
    - Akun `qa.direksi` (980) sedang berstatus resign di lokal, karena reaktivasi gagal akibat komponen payroll default `@overtime` belum ada di DB lokal.
-   - Password root MySQL lokal tidak diketahui. Siapkan data lewat API (misalnya `PUT /branches`, `POST /employee-schedules/assign`).
+   - Akun `qa.it.lead` (user 99011, employee 982, company 51, role "team leader it") untuk tes akses IT. Script idempotent: `.local/qa-it-lead.sql`.
+   - SQL root lokal tanpa melihat password: `docker exec -i mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot'`. Data `employees` lama berisi tanggal `0000-00-00`, jadi saat menyalin baris pakai `SET SESSION sql_mode=''`. Data biasa tetap lebih aman disiapkan lewat API (misalnya `PUT /branches`, `POST /employee-schedules/assign`).
+   - Sesi Redis akun QA lokal tidak berisi `company_id`/`company_type`, jadi scope company **tidak berlaku** di lokal (HR maupun non-HR bisa lintas company). Untuk menguji scope, isi kedua field itu ke `auth:<token>` di Redis (pertahankan TTL).
 7. **Service lain.**
    - Admin Service bisa diganti stub Python kecil di port 5999 (`ADMIN_SERVICE_BASE_URL=http://127.0.0.1:5999`).
    - `SYNC_USER_SHARED_SECRET` tidak ada di env lokal. Isi nilai dummy di launch config sementara bila jalur sync dites dengan stub.
