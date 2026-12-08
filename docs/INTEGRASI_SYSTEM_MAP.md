@@ -58,12 +58,32 @@ Monolith v1 (Laravel, `VITE_MONOLITH_URL`): masih dipakai. Logout massal v1 dila
 
 ## Lokal
 
-- **Infra:** Colima + container `mysql` dan `redis_local` (Makefile di `~/dev`). Matikan setelah selesai.
+- **Infra:** Colima + container `mysql` dan `redis` (Makefile di `~/dev`). Matikan setelah selesai.
 - **Launch config** ada di `.claude/launch.json` root scaffold: `be-integrasi-hr` 3000, `auth-service` 5050, `fe-host-app`/`fe-host-dev` 7001, `fe-hr-remote`/`fe-hr-dev` 7003. Stub company 5060 dan stub s3 5070 belum ada (perlu dibuat ulang bila dibutuhkan).
 - **File bantu QA lokal** ada di `.local/` (di-ignore git, lihat `.local/README.md`): `run-be-hr.sh [dir]` untuk menjalankan BE atau worktree-nya dengan Admin DB lokal, `qa-token.sh <email>` untuk mengambil token, dan password QA. Password jangan ditampilkan di chat.
 - **Tes role HR lokal** butuh env `DATABASE_ADMIN_SERVICE_*` yang mengarah ke `db_admin_service` lokal. Env ini sudah diisi oleh `run-be-hr.sh`; tanpa env ini, role kosong.
 - **Akun QA:** `qa.hr.full` (user 99007, employee 979, company 51 RIN unit, dept 298, role "supervisor hrd administrasi - rin1"). Password **tidak** dicatat di repo mana pun.
-- **Jest:** per file dengan `--runInBand`. Beberapa spec lama (health, asset-assignments, e2e) memang error tipe sejak awal; abaikan bila tidak terkait.
+- **Jest:** per file dengan `--runInBand`. Beberapa spec lama (health, asset-assignments, e2e) memang error tipe sejak awal; abaikan bila tidak terkait. Di BE juga ada satu test di `attendance-employee.grid.spec` (`generates full days range…`) yang memang gagal di master.
+
+### Tes lokal (alur yang terbukti jalan)
+
+1. **Infra.** Jalankan `colima start` lalu `docker start mysql redis`.
+2. **Kode branch fitur.** Buat worktree di scratchpad dengan `git worktree add --detach <dir> origin/<branch>`. Symlink `node_modules` dan `.env` dari repo utama ke worktree; jangan membaca isi `.env`.
+3. **Launch config sementara.** Tambahkan entri ke `.claude/launch.json` (backup dulu, pulihkan setelah selesai), lalu jalankan lewat `preview_start`. Jangan menjalankan dev server lewat Bash.
+   - BE: `DB_HOST=127.0.0.1 DB_PORT=3306 .local/run-be-hr.sh <worktree>`. `DB_HOST` dipaksa supaya pasti ke DB lokal.
+   - FE host: `VITE_HR_API_URL=http://localhost:3000 VITE_AUTH_API_URL=http://localhost:5050/auth npx vite --port 7001` dari worktree FE.
+   - Migration branch: `DB_HOST=127.0.0.1 npm run migration:run` di worktree, dengan env dari `.local/be-local.env`.
+4. **API.** Ambil token dengan `.local/qa-token.sh <email>`, lalu `curl -H "Authorization: Bearer $T"`. Simpan token di variabel, jangan dicetak.
+5. **UI tanpa password.** Set cookie `token=<access_token>` lewat `javascript_tool` di tab localhost:7001, lalu navigate. Laporan Kehadiran ada di `/time-sheet/time-report-kehadiran`. Kamera diblokir di panel browser, jadi submit yang wajib foto dites lewat API. GPS bisa disimulasikan dengan override `navigator.geolocation`.
+6. **Data uji lokal.**
+   - Akun QA: `qa.hr.full` (HR, employee 979) dan `qa.staff` (employee 976, sudah diberi jadwal pola 16 sejak 2026-12-01).
+   - Cabang 493 sudah diberi koordinat -7.3274, 108.2207.
+   - Akun `qa.direksi` (980) sedang berstatus resign di lokal, karena reaktivasi gagal akibat komponen payroll default `@overtime` belum ada di DB lokal.
+   - Password root MySQL lokal tidak diketahui. Siapkan data lewat API (misalnya `PUT /branches`, `POST /employee-schedules/assign`).
+7. **Service lain.**
+   - Admin Service bisa diganti stub Python kecil di port 5999 (`ADMIN_SERVICE_BASE_URL=http://127.0.0.1:5999`).
+   - `SYNC_USER_SHARED_SECRET` tidak ada di env lokal. Isi nilai dummy di launch config sementara bila jalur sync dites dengan stub.
+8. **Selesai.** Jalankan `preview_stop`, pulihkan `launch.json`, hapus worktree, lalu `docker stop mysql redis` dan `colima stop`.
 
 ## Deploy
 

@@ -18,6 +18,33 @@ Aturan di file ini mengalahkan aturan proses di `AGENTS.md` untuk pekerjaan mode
 
 Di mode Full, baca hanya bagian yang relevan, bukan seluruh file.
 
+## Alur Lite wajib (setiap perubahan kode)
+
+Lite berarti tanpa gate dan konfirmasi. Langkah kualitas di bawah tetap wajib supaya hasilnya konsisten:
+
+1. **Muat skill repo dulu.** BE: `backend__nestjs-integrasi`. FE: `frontend__vue-integrasi`. Satu kali per sesi per repo.
+2. **Telusuri terarah.** Grep route atau symbol, lalu baca pemanggil, konsumen FE, dan pola yang sudah ada. Gunakan worktree dari `origin/<default>`; jangan mengganggu branch kerja user.
+3. **Implementasi** dengan pola dan helper yang sudah ada, perubahan minimal. Untuk query, cek index di migration, hindari N+1 dan JOIN yang melipatgandakan baris, dan patuhi ONLY_FULL_GROUP_BY. Index baru dibuat lewat migration.
+4. **Bug hunt diri sendiri sebelum commit.** Cek:
+   - nilai null, 0, kosong, `NaN` (`Number(undefined)`), dan ID tidak valid;
+   - zona waktu;
+   - scope company dan IDOR;
+   - double submit;
+   - error yang seharusnya 4xx tapi jadi 500, dan `catch` yang diam;
+   - data pribadi di log;
+   - kontrak response untuk FE;
+   - semua jalur kode yang menghasilkan data yang sama (misalnya sel laporan dari jalur izin dan jalur hadir).
+5. **Spec** untuk logika baru, termasuk failure path dan edge case. Jalankan per file dengan `--runInBand`, lalu `tsc --noEmit`. Untuk FE, `vite build`.
+6. **Cek lokal** bila perubahannya terlihat dari API atau UI. Wajib sebelum merge staging, dan dianjurkan sebelum PR. Gunakan curl dengan token, plus browser preview untuk UI. Cara lengkapnya ada di `docs/INTEGRASI_SYSTEM_MAP.md` bagian "Tes lokal".
+7. **PR ke `adimustofa`**, catat di SESSION_LOG, lalu matikan service dan Colima.
+8. **Laporkan** apa yang belum terverifikasi. Jangan mengklaim lulus kalau tidak dijalankan.
+
+**Hemat token**
+- Baca potongan file (`sed -n`, grep `-n`), bukan file besar utuh.
+- Jangan scan seluruh repo atau menjalankan suite test penuh.
+- Subagent hanya bila diminta.
+- Jangan mengulang hal yang sudah ditemukan di sesi yang sama.
+
 ## Wajib di semua mode
 
 - **Kode**
