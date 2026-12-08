@@ -42,8 +42,15 @@ Lite berarti tanpa gate dan konfirmasi. Langkah kualitas di bawah tetap wajib su
 **Hemat token**
 - Baca potongan file (`sed -n`, grep `-n`), bukan file besar utuh.
 - Jangan scan seluruh repo atau menjalankan suite test penuh.
-- Subagent hanya bila diminta.
 - Jangan mengulang hal yang sudah ditemukan di sesi yang sama.
+- Compact di batas fase (selesai investigasi, selesai debug), bukan di tengah implementasi. Lihat `system__strategic-compact`.
+
+**Routing model (otomatis, tanpa perlu diminta)**
+- `claude-fast-worker` (haiku): tugas mekanis yang jelas dan berisiko rendah, misalnya grep/inventaris lintas banyak file, edit berulang di 1 file, merangkum log panjang. Beri path yang boleh ditulis.
+- `claude-deep-reviewer` (opus, read-only): review berisiko tinggi sebelum merge staging (migration, data massal, auth/scope, konkurensi, lintas repo), atau bug yang buntu setelah 2 hipotesis gagal.
+- Sisanya dikerjakan langsung di sesi utama. Jangan pakai subagent untuk hal yang beberapa tool call selesai.
+- Sebut di laporan bila memakai subagent dan modelnya.
+- Bug sulit: ikuti `qa__diagnosing-bugs` (feedback loop dulu, baru hipotesis).
 
 ## Wajib di semua mode
 
